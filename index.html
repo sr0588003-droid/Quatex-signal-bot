@@ -1,1 +1,69 @@
 
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotex Signal Bot</title>
+<style>
+body {
+  background:#101827;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+.box {
+  background:#1e293b;
+  padding:20px;
+  margin-top:20px;
+  border-radius:15px;
+}
+button {
+  background:#16a34a;
+  color:white;
+  border:0;
+  padding:15px 30px;
+  border-radius:10px;
+  font-size:18px;
+}
+.signal {
+  font-size:35px;
+  font-weight:bold;
+  margin:20px;
+}
+</style>
+</head>
+<body>
+<h1>QUOTEX SIGNAL BOT</h1>
+<p>UP / DOWN Signal Dashboard</p>
+
+<div class="box">
+<h3>Currency Pair</h3>
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+</select>
+
+<h3>Timeframe: 1 Minute</h3>
+<div class="signal" id="signal">WAIT</div>
+<p id="entry">Live market data not connected</p>
+<button onclick="showSignal()">TEST DEMO</button>
+</div>
+
+<div class="box">
+<p>Signal: Demo only</p>
+<p>Real market data: Not connected</p>
+<p>Do not use for real trades.</p>
+</div>
+
+<script>
+function showSignal(){
+ document.getElementById("signal").innerText="WAIT";
+ document.getElementById("entry").innerText=
+ "Demo only. Connect a verified live data source before generating real signals.";
+}
+</script>
+</body>
+</html>
