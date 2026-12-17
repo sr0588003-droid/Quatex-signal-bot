@@ -1,68 +1,68 @@
 
 
+<
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quotex Signal Bot</title>
 <style>
-body {
-  background:#101827;
-  color:white;
-  font-family:Arial;
-  text-align:center;
-  padding:20px;
-}
-.box {
-  background:#1e293b;
-  padding:20px;
-  margin-top:20px;
-  border-radius:15px;
-}
-button {
-  background:#16a34a;
-  color:white;
-  border:0;
-  padding:15px 30px;
-  border-radius:10px;
-  font-size:18px;
-}
-.signal {
-  font-size:35px;
-  font-weight:bold;
-  margin:20px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial;padding:18px}
+h1{text-align:center;color:#36e6a0;font-size:25px}
+.sub{text-align:center;color:#9ca3af}
+.card{background:#172337;padding:20px;border-radius:15px;margin:15px 0;border:1px solid #263b55}
+.label{color:#9ca3af;font-size:13px}
+.value{font-size:22px;font-weight:bold;margin-top:8px}
+.signal{text-align:center;font-size:40px;color:#36e6a0;font-weight:bold;margin:18px}
+button,select{width:100%;padding:14px;border:0;border-radius:9px;font-size:16px}
+button{background:#16c784;color:#06130e;font-weight:bold;margin-top:15px}
+select{background:#25364c;color:white}
+.small{color:#aab5c5;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
 <h1>QUOTEX SIGNAL BOT</h1>
-<p>UP / DOWN Signal Dashboard</p>
+<p class="sub">Trading Signal Dashboard</p>
 
-<div class="box">
-<h3>Currency Pair</h3>
+<div class="card">
+<div class="label">SELECT CURRENCY PAIR</div>
 <select id="pair">
 <option>EUR/USD</option>
 <option>GBP/USD</option>
 <option>USD/JPY</option>
 </select>
-
-<h3>Timeframe: 1 Minute</h3>
-<div class="signal" id="signal">WAIT</div>
-<p id="entry">Live market data not connected</p>
-<button onclick="showSignal()">TEST DEMO</button>
 </div>
 
-<div class="box">
-<p>Signal: Demo only</p>
-<p>Real market data: Not connected</p>
-<p>Do not use for real trades.</p>
+<div class="card">
+<div class="label">CURRENT SIGNAL</div>
+<div class="signal" id="signal">WAIT</div>
+<div style="text-align:center" id="entry">No live data connected</div>
+</div>
+
+<div class="card">
+<div class="label">TIMEFRAME</div>
+<div class="value">1 Minute</div>
+<div class="label" style="margin-top:15px">ENTRY TIME</div>
+<div class="value" id="time">--:--</div>
+<button onclick="demo()">TEST DEMO SIGNAL</button>
+</div>
+
+<div class="card">
+<div class="label">BOT STATUS</div>
+<div class="value" style="color:#36e6a0">ONLINE</div>
+<p class="small">Demo dashboard only. Live market data is not connected. Signals are not guaranteed to predict market direction.</p>
 </div>
 
 <script>
-function showSignal(){
- document.getElementById("signal").innerText="WAIT";
- document.getElementById("entry").innerText=
- "Demo only. Connect a verified live data source before generating real signals.";
+function demo(){
+document.getElementById("signal").innerText="WAIT";
+document.getElementById("entry").innerText=
+"Demo mode: No verified market signal available.";
+document.getElementById("time").innerText=
+new Date().toLocaleTimeString();
 }
 </script>
 </body>
