@@ -1,0 +1,2 @@
+# Quatex-signal-bot
+Good
